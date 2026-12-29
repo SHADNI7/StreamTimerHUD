@@ -1,0 +1,12 @@
+build/
+*.obj
+*.pdb
+*.ilk
+*.exp
+*.lib
+*.res
+*.log
+*.user
+.vs/
+obs-sdk/
+qt-sdk/
