@@ -1,0 +1,30 @@
+﻿1 ICON "StreamTimerHUD.ico"
+101 RCDATA "payload.dat"
+1 24 "app.manifest"
+1 VERSIONINFO
+FILEVERSION 1,2,10,0
+PRODUCTVERSION 1,2,10,0
+FILEFLAGSMASK 0x3fL
+FILEFLAGS 0x0L
+FILEOS 0x00040004L
+FILETYPE 0x1L
+FILESUBTYPE 0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "CompanyName", "StreamTimer HUD"
+            VALUE "FileDescription", "StreamTimer HUD Setup for OBS Studio 33 x64"
+            VALUE "FileVersion", "1.2.10"
+            VALUE "InternalName", "StreamTimerHUD_Setup"
+            VALUE "OriginalFilename", "StreamTimerHUD_Setup_x64.exe"
+            VALUE "ProductName", "StreamTimer HUD Installer"
+            VALUE "ProductVersion", "1.2.10"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0409, 1200
+    END
+END
