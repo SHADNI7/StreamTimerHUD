@@ -15,14 +15,14 @@
 cl /nologo /O2 /MD /std:c++20 /utf-8 /permissive- /Zc:__cplusplus /EHsc /DNDEBUG /DWIN32 /D_WINDOWS /DNOMINMAX /DQT_NO_KEYWORDS /I"sdk/imports" /I"sdk/obs/libobs" /I"sdk/obs/frontend/api" /I"sdk/qt/include" /I"sdk/qt/include/QtCore" /I"sdk/qt/include/QtGui" /I"sdk/qt/include/QtWidgets" /LD source/src/plugin.cpp source/src/render.cpp source/src/dock.cpp source/src/settings.cpp source/src/audio.cpp /link /OUT:StreamTimerHUD.dll /MACHINE:X64 /DYNAMICBASE /NXCOMPAT /HIGHENTROPYVA /DEBUG:NONE /OPT:REF /OPT:ICF sdk/imports/obs.lib sdk/imports/obs-frontend-api.lib sdk/qt/lib/Qt6Core.lib sdk/qt/lib/Qt6Gui.lib sdk/qt/lib/Qt6Widgets.lib winmm.lib
 ```
 
-[Сборка установщика](../installer/BUILD.md) использует C launcher и внедрённый проверяемый пакет `payload.dat`. Для другой версии DLL нужно заново собрать ZIP, обновить размер и SHA-256 ZIP и DLL в installer.ps1, пересоздать payload, затем собрать EXE. Публичная версия узнаёт предыдущий локальный 1.2.9 по контрольной сумме и может обновить/удалить только его известные файлы после проверки.
+[Сборка установщика](../installer/BUILD.md) использует C launcher и внедрённый проверяемый пакет `payload.dat`. Для другой версии DLL нужно заново собрать ZIP, обновить размер и SHA-256 ZIP и DLL в installer.ps1, пересоздать payload, затем собрать EXE. Установщик узнаёт существующую поддерживаемую DLL по контрольной сумме и может обновить/удалить только его известные файлы после проверки.
 
 ## Проверки публичной сборки
 
 - Нативный DLL скомпилирован заново без отладочного PDB; проверены импортируемые зависимости и экспортируемые функции OBS.
 - Несколько проверок независимой логики таймера; реальная загрузка DLL с библиотеками OBS 33.0.3 в отдельном процессе и проверка пяти экспортов, без регистрации модуля в живой OBS.
 - Изолированная проверка установщика на копии структуры portable OBS: обновление, удаление, подтверждение, SHA-256, резервные копии, отключённый модуль, сохранение чужих файлов и rollback.
-- Изолированная отрисовка всех 4 режимов и обеих фаз Pomodoro; дополнительно в галерее проверенные снимки интерфейса и всех 12 тем из тестов версии 1.2.9.
+- Изолированная отрисовка всех 4 режимов и обеих фаз Pomodoro; дополнительно в галерее проверенные снимки интерфейса и всех 12 тем из изолированных тестов текущего плагина.
 - Ресурс EXE содержит точный payload, архив проверяется по SHA-256.
 
 Проверки не включали изменение установленной OBS, активацию плагина в живом эфире или системных настроек. Сторонние зависимости OBS/Qt не встраиваются в DLL или установщик.
